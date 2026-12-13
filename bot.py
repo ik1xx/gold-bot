@@ -8,12 +8,18 @@ CHANNEL_ID = "@gold_btc_signals_2027"
 bot = Bot(token=BOT_TOKEN)
 
 def get_btc():
-    d = requests.get("https://api.binance.com/api/v3/ticker/price?symbol=BTCUSDT", timeout=10).json()
-    return float(d['price'])
+    try:
+        d = requests.get("https://api.coinbase.com/v2/prices/BTC-USD/spot", timeout=10).json()
+        return float(d['data']['amount'])
+    except:
+        return 0
 
 def get_gold():
-    d = requests.get("https://data-asg.goldprice.org/db/XAUUSD.json", timeout=10).json()
-    return float(d['items'][0]['curr'])
+    try:
+        d = requests.get("https://data-asg.goldprice.org/db/XAUUSD.json", timeout=10).json()
+        return float(d['items'][0]['curr'])
+    except:
+        return 0
 
 def is_gold_open():
     return datetime.now().weekday() not in [5, 6]
